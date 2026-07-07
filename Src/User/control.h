@@ -1,0 +1,35 @@
+#ifndef _CONTROL_H_
+#define _CONTROL_H_
+
+#include "lq_include.h"
+
+#define CONTROL_STRAIGHT_ONLY           0
+#define CONTROL_TURN_SIGN               1
+
+#define CONTROL_BASE_SPEED_DEFAULT      600
+#define CONTROL_BASE_SPEED_MAX          900
+#define CONTROL_BASE_RAMP_STEP          4
+
+#define CONTROL_TURN_KP_DEFAULT         2.0f
+#define CONTROL_TURN_KD_DEFAULT         0.46f
+#define CONTROL_TURN_LIMIT_DEFAULT      180
+#define CONTROL_SHARP_TURN_GAIN         5.5f
+#define CONTROL_GYRO_DAMPING_GAIN       7.0f
+
+extern uint8 control_task_mode;  /* 1=task1, 2=task2, 3=task3 */
+
+void Control_Init(void);
+void Control_Task10ms(void);
+void Control_DisplayStatusTask(void);
+void Control_ClearFault(void);
+void Control_SetEnabled(uint8 enabled);
+uint8 Control_GetEnabled(void);
+
+sint16 Control_GetBaseSpeedCommand(void);
+sint16 Control_GetBaseSpeedTarget(void);
+sint16 Control_GetTargetL(void);
+sint16 Control_GetTargetR(void);
+sint16 Control_GetTurnOutput(void);
+uint8 Control_GetFaultStop(void);
+
+#endif

@@ -1,0 +1,26 @@
+# AURIX Development Studio / TriCore 构建产物
+Debug/
+Configurations/Debug/
+
+# 编译中间文件
+*.o
+*.obj
+*.d
+*.elf
+*.hex
+*.map
+*.s19
+*.srec
+*.bin
+*.lst
+*.out
+
+# ADS / Eclipse 临时与本地缓存
+*.launch
+.metadata/
+*.tmp
+
+# 操作系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
